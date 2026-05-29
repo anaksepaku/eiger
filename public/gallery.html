@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eiger Adventure | Galeri</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="logo">
+          <img
+            src="./img/logo.png"
+            alt="Logo Eiger Adventure"
+            class="logo-img"
+          />
+          <h1>Eiger Adventure</h1>
+          <p>#ExploreTheWilderness</p>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="/index.html">Profil</a></li>
+            <li><a href="/blog.html">Blog</a></li>
+            <li><a href="/gallery.html" class="active">Galeri</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Foto Brosur (dari folder /img/brochure) -->
+      <div class="section">
+        <h2 class="section-title">
+          <i class="fas fa-image"></i> Foto Brosur Eiger
+        </h2>
+        <div id="brochureContainer" class="brochure-grid">
+          <!-- Galeri akan diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Slider Kegiatan Perusahaan (dari folder /img/slider) -->
+      <div class="section">
+        <h2 class="section-title">
+          <i class="fas fa-sliders-h"></i> Slider Kegiatan Perusahaan
+        </h2>
+        <div class="slider-container">
+          <div class="slider-frame" id="sliderFrame">
+            <img id="sliderImage" src="" alt="Slide" />
+            <div class="slide-caption">
+              <h3 id="slideTitle"></h3>
+              <p id="slideDesc"></p>
+            </div>
+            <button class="prev" id="prevBtn">
+              <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="next" id="nextBtn">
+              <i class="fas fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="dots" id="dotsContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Eiger Adventure - Tropical Adventure</p>
+      </div>
+    </footer>
+
+    <script>
+      // ========================
+      // DATA BROSUR (dari folder /img/brochure)
+      // ========================
+      const brochures = [
+        {
+          img: "/img/brochure/brosure.jpg",
+          title: "EIGER GREEN",
+          desc: "UNTUK BUMI UNTUK NANTI",
+        },
+        // {
+        //   img: "/img/brochure/riding.jpg",
+        //   title: "Eiger Riding Series",
+        //   desc: "Jaket dan perlengkapan touring motor",
+        // },
+        // {
+        //   img: "/img/brochure/lifestyle.jpg",
+        //   title: "Eiger 1989 Lifestyle",
+        //   desc: "Koleksi kasual stylish untuk sehari-hari",
+        // },
+        // {
+        //   img: "/img/brochure/ramadan.jpg",
+        //   title: "Ramadan Special Edition",
+        //   desc: "Hampers eksklusif dan koleksi spesial",
+        // },
+      ];
+
+      // ========================
+      // DATA SLIDER (dari folder /img/slider)
+      // ========================
+      const slides = [
+        {
+          img: "/img/slider/kegiatan1.png",
+          title: "Charity Eiger Women #PresentForThem",
+          desc: "EIGER Tropical Adventure dalam momentum Ramadan 2025 dengan kampanye #PresentForThem",
+        },
+        {
+          img: "/img/slider/kegiatan2.jpg",
+          title: "Konservasi Mangrove di Pesisir Karawang Utara",
+          desc: "EIGER Adventure Lanjutkan Konservasi 10.000 Mangrove untuk Pesisir Karawang Utara",
+        },
+        // {
+        //   img: "/img/slider/adventure-ride.jpg",
+        //   title: "Eiger Adventure Ride 2024",
+        //   desc: "Penjelajahan sepeda motor melintasi Jawa",
+        // },
+        // {
+        //   img: "/img/slider/camping.jpg",
+        //   title: "Camping Ground Eiger",
+        //   desc: "Acara berkemah bersama keluarga pecinta alam",
+        // },
+        // {
+        //   img: "/img/slider/charity-walk.jpg",
+        //   title: "Eiger Women Charity Walk",
+        //   desc: "Aksi sosial untuk keberlanjutan lingkungan",
+        // },
+      ];
+
+      // Render galeri brosur
+      function renderBrochures() {
+        const container = document.getElementById("brochureContainer");
+        container.innerHTML = "";
+        brochures.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "brochure-card";
+          card.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}" loading="lazy">
+                    <div class="info">
+                        <h4>${item.title}</h4>
+                        <p>${item.desc}</p>
+                    </div>
+                `;
+          container.appendChild(card);
+        });
+      }
+
+      // Slider logic
+      let currentIndex = 0;
+
+      function updateSlide(index) {
+        if (!slides.length) return;
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+        currentIndex = index;
+        const slide = slides[currentIndex];
+        const imgElement = document.getElementById("sliderImage");
+        imgElement.src = slide.img;
+        imgElement.alt = slide.title;
+        document.getElementById("slideTitle").innerText = slide.title;
+        document.getElementById("slideDesc").innerText = slide.desc;
+        updateActiveDot();
+      }
+
+      function renderDots() {
+        const dotsContainer = document.getElementById("dotsContainer");
+        dotsContainer.innerHTML = "";
+        slides.forEach((_, idx) => {
+          const dot = document.createElement("span");
+          dot.className = "dot";
+          dot.dataset.index = idx;
+          dot.addEventListener("click", () => updateSlide(idx));
+          dotsContainer.appendChild(dot);
+        });
+        updateActiveDot();
+      }
+
+      function updateActiveDot() {
+        const dots = document.querySelectorAll(".dot");
+        dots.forEach((dot, idx) => {
+          if (idx === currentIndex) {
+            dot.classList.add("active");
+          } else {
+            dot.classList.remove("active");
+          }
+        });
+      }
+
+      // Event listeners untuk tombol slider
+      document
+        .getElementById("prevBtn")
+        .addEventListener("click", () => updateSlide(currentIndex - 1));
+      document
+        .getElementById("nextBtn")
+        .addEventListener("click", () => updateSlide(currentIndex + 1));
+
+      // Inisialisasi
+      renderBrochures();
+      renderDots();
+      updateSlide(0);
+    </script>
+  </body>
+</html>
